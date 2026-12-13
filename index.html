@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Administrasi Kelas Digital</title>
+<style>
+:root{--bg:#f4f6fb;--sf:#fff;--tx:#1e2a3a;--mt:#64748b;--pr:#2563eb;--bd:#e2e8f0;--ok:#16a34a;--wn:#d97706;--er:#dc2626;--sd:#14213d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--sf:#1e293b;--tx:#e2e8f0;--mt:#94a3b8;--bd:#334155;--sd:#0b1220}}
+:root[data-theme="dark"]{--bg:#0f172a;--sf:#1e293b;--tx:#e2e8f0;--mt:#94a3b8;--bd:#334155;--sd:#0b1220}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:25}
+#sb{position:fixed;inset:0 auto 0 0;width:255px;background:var(--sd);overflow:auto;padding:env(safe-area-inset-top,0px) 0 20px;transform:translateX(-100%);transition:.2s;z-index:30}
+#sb.o{transform:none}#sb h1{font-size:16px;margin:0;padding:16px;color:#fff}
+#sb a{display:flex;gap:10px;padding:10px 16px;cursor:pointer;color:#cbd5e1;font-size:14px}#sb a.a,#sb a:hover{background:rgba(255,255,255,.14);color:#fff}
+#mn{padding:0 14px 40px;max-width:1200px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 -14px 14px}
+header h2{margin:0;font-size:18px}
+@media(min-width:900px){#sb{transform:none}#mn{margin-left:255px}#mb{display:none}}
+.c{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}.g .c{margin:0}
+.g small{color:var(--mt)}.g b{display:block;font-size:24px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}.bp{background:var(--pr);color:#fff;border-color:var(--pr)}.bd{color:var(--er)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bar input,.bar select{flex:1 1 140px;min-width:0}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+td.w{white-space:normal;min-width:180px}th{background:var(--bg);color:var(--mt);font-size:12px;text-transform:uppercase}
+.br{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.br span{width:90px;flex:none;overflow:hidden;text-overflow:ellipsis}.br b{width:56px;text-align:right;flex:none}
+.tk{flex:1;height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.tk i{display:block;height:100%}
+label{display:block;margin:10px 0 3px;font-size:13px;color:var(--mt)}form input,form select,form textarea{width:100%}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:40;padding:20px 12px}
+#md>div{background:var(--sf);border-radius:14px;padding:18px;width:100%;max-width:520px}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:50;max-width:90%}
+.st{padding:6px 10px;font-size:13px}.st.on{color:#fff;border-color:transparent}
+.ab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--bd)}
+.mt{color:var(--mt)}textarea{min-height:90px}.kop{text-align:center;margin-bottom:10px}
+body.lo #sb,body.lo #mb{display:none}body.lo #mn{margin-left:0!important}
+@media print{#sb,header,.np,body::before{display:none!important}#mn{margin:0;max-width:none}body{background:#fff;color:#000}.c,.tw{border-color:#999;background:#fff}}
+</style></head><body>
+<nav id="sb"></nav>
+<main id="mn" onclick="$('#sb').classList.remove('o')"><header><button id="mb" onclick="event.stopPropagation();$('#sb').classList.toggle('o')">☰</button><h2 id="ttl"></h2><span id="sy" class="mt np" style="margin-left:auto;font-size:12px"></span></header><div id="ct"></div></main>
+<div id="md" onclick="if(event.target==this)cl()"><div id="mc"></div></div><div id="ts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const K='adm_kelas_v1',$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEYS=['siswa','absensi','nilai','jurnal','catatan','prestasi','ortu','jadwal','inventaris','kas','hubung'];
+/* ISI dari Supabase: Project Settings > API > Project URL dan anon/publishable key (BUKAN service_role) */
+const SB={URL:'',KEY:''};
+const REMOTE=!!(SB.URL&&SB.KEY&&window.supabase),sb=REMOTE?supabase.createClient(SB.URL,SB.KEY):null;
+const COLS={siswa:['nis','nama','jk','tl','alamat'],absensi:['tgl','sid','st'],nilai:['tgl','sid','mapel','jenis','nilai','ket'],jurnal:['tgl','mapel','kegiatan','ket'],catatan:['tgl','sid','kat','catatan'],prestasi:['tgl','sid','jenis','uraian','poin'],ortu:['sid','nama','hub','hp','kerja','alamat'],jadwal:['hari','jam','mapel','guru'],inventaris:['nama','jumlah','kondisi','ket'],kas:['tgl','jenis','uraian','jumlah'],hubung:['tgl','sid','dari','pesan','tl']};
+const NUMC=['nilai','poin','jumlah'];
+const pick=(k,r)=>{const o={id:r.id};COLS[k].forEach(c=>o[c]=r[c]===undefined?(NUMC.includes(c)?0:''):r[c]);return o};
+let DB={},UID='',SNAP={},KS='';if(!REMOTE)try{DB=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+function norm(){DB.kelas=DB.kelas||{};KEYS.forEach(k=>DB[k]=Array.isArray(DB[k])?DB[k]:[])}norm();
+const syn=t=>{const e=$('#sy');if(e)e.textContent=t};
+const snap=()=>{SNAP={};KEYS.forEach(k=>{SNAP[k]={};DB[k].forEach(r=>SNAP[k][r.id]=JSON.stringify(pick(k,r)))});KS=JSON.stringify(DB.kelas)};
+let svT,busy=false,dirty=false;
+function save(){if(!REMOTE){try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){toast('Penyimpanan browser tidak tersedia, data hanya sementara')}return}
+ syn('⏳ Menyimpan...');clearTimeout(svT);svT=setTimeout(push,600)}
+async function push(){if(busy){dirty=true;return}busy=true;
+ try{for(const k of KEYS){const sn=SNAP[k],cur=DB[k].map(r=>pick(k,r)),up=cur.filter(r=>sn[r.id]!==JSON.stringify(r)),ids=new Set(cur.map(r=>r.id)),del=Object.keys(sn).filter(i=>!ids.has(i));
+  for(let i=0;i<up.length;i+=500){const c=up.slice(i,i+500),{error}=await sb.from(k).upsert(c.map(r=>({...r,owner:UID})));if(error)throw error;c.forEach(r=>sn[r.id]=JSON.stringify(r))}
+  for(let i=0;i<del.length;i+=100){const c=del.slice(i,i+100),{error}=await sb.from(k).delete().in('id',c);if(error)throw error;c.forEach(x=>delete sn[x])}}
+  const ks=JSON.stringify(DB.kelas);if(ks!==KS){const {error}=await sb.from('kelas').upsert({owner:UID,data:DB.kelas,updated_at:new Date().toISOString()});if(error)throw error;KS=ks}
+  syn('☁ Tersimpan di Supabase')}catch(e){syn('⚠ Belum tersimpan');toast('Gagal menyimpan: '+(e.message||e))}
+ busy=false;if(dirty){dirty=false;push()}}
+async function fetchAll(t){let a=[],i=0;for(;;){const {data,error}=await sb.from(t).select('*').order('id').range(i,i+999);if(error)throw error;a=a.concat(data);if(data.length<1000)break;i+=1000}return a}
+function login(m){document.body.classList.add('lo');$('#ttl').textContent='🎓 Administrasi Kelas Digital';$('#ct').innerHTML=`<div class=c style="max-width:380px;margin:30px auto"><h3>🔐 Masuk</h3><form onsubmit="return doLogin(event)"><label>Email</label><input type=email name=e required autocomplete=username><label>Kata sandi</label><input type=password name=p required autocomplete=current-password><div class=bar style="margin-top:14px"><button class=bp>Masuk</button></div></form><p class=mt>${esc(m||'Akun dibuat oleh administrator (wali kelas) di Supabase.')}</p></div>`}
+async function doLogin(e){e.preventDefault();const f=new FormData(e.target);const {error}=await sb.auth.signInWithPassword({email:f.get('e').trim(),password:f.get('p')});if(error)login('Gagal masuk: '+error.message);else boot();return false}
+async function logout(){await sb.auth.signOut();location.reload()}
+async function boot(){if(!REMOTE){if(SB.URL&&!window.supabase)toast('Pustaka Supabase gagal dimuat, memakai penyimpanan lokal');return render()}
+ try{const {data:{session}}=await sb.auth.getSession();if(!session)return login();UID=session.user.id;
+  $('#ct').innerHTML='<div class=c>⏳ Memuat data dari Supabase...</div>';
+  for(const k of KEYS)DB[k]=(await fetchAll(k)).map(r=>pick(k,r));
+  const {data,error}=await sb.from('kelas').select('data').maybeSingle();if(error)throw error;DB.kelas=(data&&data.data)||{};
+  norm();snap();document.body.classList.remove('lo');render();syn('☁ Terhubung ke Supabase')}
+ catch(e){$('#ct').innerHTML='<div class=c>Gagal memuat data: '+esc(e.message||e)+'<br><br><button class=bp onclick="boot()">Coba lagi</button> <button onclick="logout()">Keluar</button></div>'}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fd=d=>d?d.split('-').reverse().join('/'):'',rp=n=>'Rp'+Number(n).toLocaleString('id-ID'),f1=n=>(Math.round(n*10)/10).toLocaleString('id-ID');
+const av=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0,sname=id=>(DB.siswa.find(s=>s.id==id)||{}).nama||'(dihapus)';
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],mname=ym=>BLN[+ym.slice(5)-1]+' '+ym.slice(0,4);
+const HARI=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],ST=['Hadir','Sakit','Izin','Alpa'],SC={Hadir:'#16a34a',Sakit:'#2563eb',Izin:'#d97706',Alpa:'#dc2626'};
+const pred=n=>n>=90?'A':n>=80?'B':n>=70?'C':n>=60?'D':'E';
+const RP=[0,1e12,'rp'];
+const G={
+siswa:['Data Siswa','👤',[['nis','NIS/NISN','text',1],['nama','Nama Lengkap','text',1],['jk','Jenis Kelamin','select',1,['Laki-laki','Perempuan']],['tl','Tanggal Lahir','date'],['alamat','Alamat','text']]],
+nilai:['Nilai dan Asesmen','📝',[['tgl','Tanggal','date',1],['sid','Siswa','sid',1],['mapel','Mata Pelajaran','text',1],['jenis','Jenis Asesmen','select',1,['Harian','Tugas','Praktik','UTS','UAS','Sumatif']],['nilai','Nilai (0-100)','number',1,[0,100]],['ket','Keterangan','text']]],
+jurnal:['Jurnal Kegiatan Kelas','📓',[['tgl','Tanggal','date',1],['mapel','Mata Pelajaran/Kegiatan','text',1],['kegiatan','Uraian Kegiatan','area',1],['ket','Catatan/Kendala','text']]],
+catatan:['Catatan Perkembangan Siswa','🌱',[['tgl','Tanggal','date',1],['sid','Siswa','sid',1],['kat','Aspek','select',1,['Akademik','Sosial','Karakter','Kesehatan','Lainnya']],['catatan','Catatan','area',1]]],
+prestasi:['Prestasi dan Pelanggaran','🏆',[['tgl','Tanggal','date',1],['sid','Siswa','sid',1],['jenis','Jenis','select',1,['Prestasi','Pelanggaran']],['uraian','Uraian','text',1],['poin','Poin','number',1,[0,1000]]]],
+ortu:['Data Orang Tua/Wali','👪',[['sid','Siswa','sid',1],['nama','Nama Orang Tua/Wali','text',1],['hub','Hubungan','select',1,['Ayah','Ibu','Wali']],['hp','No. HP/WA','tel',1],['kerja','Pekerjaan','text'],['alamat','Alamat','text']]],
+jadwal:['Jadwal Pelajaran','🗓️',[['hari','Hari','select',1,HARI],['jam','Jam (mis. 07:00-08:10)','text',1],['mapel','Mata Pelajaran','text',1],['guru','Guru Pengajar','text']]],
+inventaris:['Inventaris Kelas','🪑',[['nama','Nama Barang','text',1],['jumlah','Jumlah','number',1,[0,100000]],['kondisi','Kondisi','select',1,['Baik','Rusak Ringan','Rusak Berat']],['ket','Keterangan','text']]],
+kas:['Kas Kelas','💰',[['tgl','Tanggal','date',1],['jenis','Jenis','select',1,['Pemasukan','Pengeluaran']],['uraian','Uraian','text',1],['jumlah','Jumlah (Rp)','number',1,RP]]],
+hubung:['Buku Penghubung','✉️',[['tgl','Tanggal','date',1],['sid','Siswa','sid',1],['dari','Dari','select',1,['Guru','Orang Tua/Wali']],['pesan','Pesan','area',1],['tl','Tindak Lanjut','text']]]};
+const T={dashboard:['Dashboard','🏠'],kelas:['Identitas Kelas','🏫'],absensi:['Absensi Harian','✅'],rekap:['Rekap Absensi','📊'],laporan:['Laporan Administrasi','🖨️']};
+const ORD=['kelas','siswa','absensi','rekap','nilai','jurnal','catatan','prestasi','ortu','jadwal','inventaris','kas','hubung','laporan'];
+const ti=id=>T[id]||G[id];
+let cur='dashboard',F={};
+function nav(){$('#sb').innerHTML='<h1>🎓 Administrasi Kelas</h1>'+['dashboard',...ORD].map((id,i)=>`<a class="${id==cur?'a':''}" onclick="go('${id}')"><span>${ti(id)[1]}</span>${id=='dashboard'?'':i+'. '}${ti(id)[0]}</a>`).join('')+'<a onclick="vData()"><span>💾</span>Cadangan Data</a>'+(REMOTE?'<a onclick="logout()"><span>🚪</span>Keluar</a>':'')}
+function go(id){cur=id;F={};render();scrollTo(0,0)}
+function render(){$('#ttl').textContent=ti(cur)[1]+' '+ti(cur)[0];nav();$('#sb').classList.remove('o');$('#ct').innerHTML=(V[cur]||(()=>gen(cur)))();if(G[cur])tbl(cur)}
+function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)}
+function modal(h){$('#mc').innerHTML=h;$('#md').style.display='flex'}function cl(){$('#md').style.display='none'}
+function ask(msg,fn){window._f=fn;modal(`<h3>Konfirmasi</h3><p>${msg}</p><div class=bar><button class=bp style="background:var(--er);border-color:var(--er)" onclick="cl();_f()">Ya, hapus</button><button onclick=cl()>Batal</button></div>`)}
+const opts=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+const sopts=v=>DB.siswa.slice().sort((a,b)=>a.nama.localeCompare(b.nama)).map(s=>`<option value="${s.id}" ${s.id==v?'selected':''}>${esc(s.nama)}</option>`).join('');
+const bar=(l,v,m,c,t)=>`<div class=br><span title="${esc(l)}">${esc(l)}</span><div class=tk><i style="width:${m?v/m*100:0}%;background:${c}"></i></div><b>${t}</b></div>`;
+function cnt(f){const c={Hadir:0,Sakit:0,Izin:0,Alpa:0};DB.absensi.filter(f).forEach(a=>c[a.st]++);return c}
+const tot=c=>c.Hadir+c.Sakit+c.Izin+c.Alpa,pc=c=>tot(c)?Math.round(c.Hadir/tot(c)*100):0;
+const sorted=()=>DB.siswa.slice().sort((a,b)=>a.nama.localeCompare(b.nama));
+const empty=m=>`<div class=c>${m}</div>`;
+/* ===== generik CRUD ===== */
+function gen(m){const f=G[m][2],hd=f.some(x=>x[0]=='tgl'),hs=f.some(x=>x[2]=='sid');
+return `<div class="np bar"><input placeholder="🔍 Cari data..." value="${esc(F.q||'')}" oninput="F.q=this.value;tbl('${m}')">${hd?`<input type=month value="${F.bln||''}" onchange="F.bln=this.value;tbl('${m}')" title="Filter bulan">`:''}${hs?`<select onchange="F.sid=this.value;tbl('${m}')"><option value="">Semua siswa</option>${sopts(F.sid)}</select>`:''}<button class=bp onclick="frm('${m}')">＋ Tambah</button><button onclick="exp('${m}')">⬇ Excel/CSV</button><button onclick="print()">🖨 Cetak/PDF</button></div><div id=inf class=c></div><div class=tw id=tb></div>`}
+function cell(c,x){const v=x[c[0]];if(v===undefined||v==='')return '';if(c[2]=='sid')return sname(v);if(c[2]=='date')return fd(v);if(c[2]=='number'&&c[4]&&c[4][2]=='rp')return rp(v);return v}
+function rows(m){const f=G[m][2];let r=DB[m].filter(x=>{if(F.sid&&x.sid!=F.sid)return 0;if(F.bln&&(x.tgl||'').slice(0,7)!=F.bln)return 0;if(F.q&&!f.map(c=>cell(c,x)).join(' ').toLowerCase().includes(F.q.toLowerCase()))return 0;return 1});
+if(f.some(c=>c[0]=='tgl'))r.sort((a,b)=>b.tgl.localeCompare(a.tgl));else if(m=='siswa')r.sort((a,b)=>a.nama.localeCompare(b.nama));else if(m=='jadwal')r.sort((a,b)=>HARI.indexOf(a.hari)-HARI.indexOf(b.hari)||a.jam.localeCompare(b.jam));return r}
+function info(m,r){let s=`<b>${r.length}</b> data`;
+if(m=='nilai'&&r.length){const n=r.map(x=>x.nilai);s+=` • Rata-rata <b>${f1(av(n))}</b> (${pred(av(n))}) • Tertinggi ${Math.max(...n)} • Terendah ${Math.min(...n)}`}
+if(m=='kas'){const i=r.filter(x=>x.jenis=='Pemasukan').reduce((a,x)=>a+x.jumlah,0),o=r.filter(x=>x.jenis=='Pengeluaran').reduce((a,x)=>a+x.jumlah,0);s+=` • Masuk <b style="color:var(--ok)">${rp(i)}</b> • Keluar <b style="color:var(--er)">${rp(o)}</b> • Saldo <b>${rp(i-o)}</b>`}
+if(m=='prestasi')s+=` • Poin bersih (prestasi dikurangi pelanggaran): <b>${r.reduce((a,x)=>a+(x.jenis=='Prestasi'?x.poin:-x.poin),0)}</b>`;
+if(m=='inventaris')s+=` • Total unit <b>${r.reduce((a,x)=>a+x.jumlah,0)}</b>`;return s}
+function tbl(m){const f=G[m][2],r=rows(m);$('#inf').innerHTML=info(m,r);
+$('#tb').innerHTML=`<table><tr>${f.map(c=>`<th>${c[1].replace(/ \(.*/,'')}</th>`).join('')}${m=='nilai'?'<th>Predikat</th>':''}<th class=np>Aksi</th></tr>${r.map(x=>`<tr>${f.map(c=>`<td class="${c[2]=='area'?'w':''}">${esc(cell(c,x))}</td>`).join('')}${m=='nilai'?`<td><b>${pred(x.nilai)}</b></td>`:''}<td class=np><button onclick="frm('${m}','${x.id}')">✏️</button> <button class=bd onclick="rm('${m}','${x.id}')">🗑️</button></td></tr>`).join('')||`<tr><td colspan=20 class=mt>Belum ada data. Tekan "＋ Tambah" untuk mengisi.</td></tr>`}</table>`}
+function field(c,x,d){const [k,l,t,r,o]=c;let v=x[k]??(t=='date'&&k=='tgl'&&!x.id?today():''),i,rq=r?'required':'';
+if(t=='select')i=`<select name=${k}>${opts(o,v)}</select>`;else if(t=='sid')i=`<select name=${k}>${sopts(v)}</select>`;else if(t=='area')i=`<textarea name=${k} ${rq}>${esc(v)}</textarea>`;
+else if(t=='number')i=`<input type=number step=any name=${k} value="${v}" min="${o[0]}" max="${o[1]}" ${rq}>`;else i=`<input type=${t} name=${k} value="${esc(v)}" ${rq}>`;
+return `<label>${l}${r?' *':''}</label>${i}`}
+function frm(m,id){const f=G[m][2];if(f.some(c=>c[2]=='sid')&&!DB.siswa.length)return toast('Isi Data Siswa terlebih dahulu');const x=id?DB[m].find(r=>r.id==id):{};
+modal(`<h3>${id?'Edit':'Tambah'} ${G[m][0]}</h3><form onsubmit="return sv(event,'${m}','${id||''}')">${f.map(c=>field(c,x)).join('')}<div class=bar style="margin-top:14px"><button class=bp>Simpan</button><button type=button onclick=cl()>Batal</button></div></form>`)}
+function sv(e,m,id){e.preventDefault();const f=G[m][2],fm=new FormData(e.target),o={};
+for(const c of f){let v=(fm.get(c[0])||'').toString().trim();if(c[3]&&v==='')return toast(c[1]+' wajib diisi'),false;
+if(c[2]=='number'&&v!==''){v=Number(v);if(isNaN(v)||v<c[4][0]||v>c[4][1])return toast(`${c[1]} harus antara ${c[4][0]} dan ${c[4][1]}`),false}
+if(c[2]=='tel'&&!/^[0-9+\-\s]{8,16}$/.test(v))return toast('No. HP tidak valid (8-16 digit)'),false;
+if(c[0]=='tl'&&v>today())return toast('Tanggal lahir tidak boleh di masa depan'),false;o[c[0]]=v}
+if(m=='siswa'&&DB.siswa.some(s=>s.nis==o.nis&&s.id!=id))return toast('NIS sudah terdaftar'),false;
+if(id)Object.assign(DB[m].find(r=>r.id==id),o);else DB[m].push({id:uid(),...o});save();cl();render();toast('Data tersimpan');return false}
+function rm(m,id){ask(m=='siswa'?'Hapus siswa ini? Seluruh data absensi, nilai, catatan, prestasi, orang tua, dan buku penghubung milik siswa ini juga akan dihapus.':'Hapus data ini? Tindakan tidak dapat dibatalkan.',()=>{if(m=='siswa')['absensi','nilai','catatan','prestasi','ortu','hubung'].forEach(k=>DB[k]=DB[k].filter(x=>x.sid!=id));DB[m]=DB[m].filter(x=>x.id!=id);save();render();toast('Data dihapus')})}
+/* ===== ekspor ===== */
+const csv=a=>'\ufeff'+a.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
+function showTxt(name,txt,note){window._t=txt;window._n=name;modal(`<h3>${name}</h3><p class=mt>${note}</p><textarea id=tx readonly style="min-height:160px">${esc(txt)}</textarea><div class=bar style="margin-top:10px"><button class=bp onclick="dl()">⬇ Unduh</button><button onclick="cp()">📋 Salin</button><button onclick=cl()>Tutup</button></div>`)}
+function dl(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([_t],{type:'text/plain'}));a.download=_n;a.click();toast('Jika unduhan tidak muncul, gunakan Salin')}catch(e){cp()}}
+function cp(){const t=$('#tx');t.select();try{navigator.clipboard.writeText(_t).catch(()=>document.execCommand('copy'))}catch(e){document.execCommand('copy')}toast('Disalin. Tempel ke Excel/Notepad')}
+function exp(m){const f=G[m][2];showTxt(m+'.csv',csv([f.map(c=>c[1]),...rows(m).map(x=>f.map(c=>cell(c,x)))]),'Format CSV (titik koma) dapat dibuka di Excel. Untuk PDF gunakan Cetak lalu Simpan sebagai PDF.')}
+/* ===== views khusus ===== */
+const V={};
+V.dashboard=()=>{const t=today(),b=t.slice(0,7),ct=cnt(a=>a.tgl==t),cb=cnt(a=>a.tgl.slice(0,7)==b),ns=DB.nilai.map(x=>x.nilai),kin=DB.kas.filter(x=>x.jenis=='Pemasukan').reduce((a,x)=>a+x.jumlah,0),kout=DB.kas.reduce((a,x)=>a+(x.jenis=='Pengeluaran'?x.jumlah:0),0);
+const mp={};DB.nilai.forEach(x=>(mp[x.mapel]=mp[x.mapel]||[]).push(x.nilai));
+const k=DB.kelas;return `${DB.siswa.length?'':empty('👋 <b>Selamat datang.</b> Mulai dengan mengisi <a href="#" onclick="go(\'kelas\');return false">Identitas Kelas</a>, lalu tambahkan <a href="#" onclick="go(\'siswa\');return false">Data Siswa</a>. Semua formulir masih kosong.')}
+<div class=c><b>${esc(k.kelas||'Kelas belum diisi')}</b> ${k.sekolah?'• '+esc(k.sekolah):''} ${k.ta?'• TA '+esc(k.ta):''}<br><span class=mt>Wali kelas: ${esc(k.wali||'-')}</span></div>
+<div class=g><div class=c><small>Jumlah siswa</small><b>${DB.siswa.length}</b></div><div class=c><small>Hadir hari ini</small><b>${tot(ct)?pc(ct)+'%':'-'}</b></div><div class=c><small>Rata-rata nilai</small><b>${ns.length?f1(av(ns)):'-'}</b></div><div class=c><small>Saldo kas</small><b style="font-size:19px">${rp(kin-kout)}</b></div></div>
+<div class=c><b>Kehadiran bulan ini (${mname(b)})</b>${ST.map(s=>bar(s,cb[s],tot(cb),SC[s],cb[s])).join('')}</div>
+<div class=c><b>Rata-rata nilai per mata pelajaran</b>${Object.keys(mp).map(m=>bar(m,av(mp[m]),100,'var(--pr)',f1(av(mp[m])))).join('')||'<p class=mt>Belum ada data nilai.</p>'}</div>`};
+V.kelas=()=>{const x=DB.kelas,fs=[['sekolah','Nama Sekolah','text',1],['kelas','Kelas/Rombel (mis. 5A)','text',1],['ta','Tahun Ajaran (mis. 2026/2027)','text',1],['sem','Semester','select',1,['Ganjil','Genap']],['wali','Nama Wali Kelas','text',1],['nip','NIP Wali Kelas','text'],['kepsek','Nama Kepala Sekolah','text'],['nipk','NIP Kepala Sekolah','text'],['ruang','Ruang Kelas','text']];
+return `<div class=c><form onsubmit="return svK(event)">${fs.map(c=>field(c,x)).join('')}<div class=bar style="margin-top:14px"><button class=bp>💾 Simpan Identitas</button></div></form></div>`};
+function svK(e){e.preventDefault();const fm=new FormData(e.target),o={};for(const [k,v] of fm.entries())o[k]=v.trim();for(const k of['sekolah','kelas','ta','wali'])if(!o[k])return toast('Lengkapi data bertanda *'),false;DB.kelas=o;save();toast('Identitas kelas tersimpan');return false}
+V.absensi=()=>{const d=F.tgl||(F.tgl=today());if(!DB.siswa.length)return empty('Tambahkan Data Siswa terlebih dahulu.');
+const get=id=>(DB.absensi.find(a=>a.tgl==d&&a.sid==id)||{}).st,c=cnt(a=>a.tgl==d);
+return `<div class="np bar"><input type=date value="${d}" onchange="F.tgl=this.value||today();render()"><button onclick="allH()">✔ Semua Hadir</button></div><div class=c>${ST.map(s=>`<span style="color:${SC[s]}">● ${s}: <b>${c[s]}</b></span>`).join(' &nbsp; ')} &nbsp; <span class=mt>Belum diisi: ${DB.siswa.length-tot(c)}</span></div><div class=c>${sorted().map((s,i)=>`<div class=ab><span>${i+1}. ${esc(s.nama)}</span><span>${ST.map(t=>`<button class="st ${get(s.id)==t?'on':''}" style="${get(s.id)==t?'background:'+SC[t]:''}" onclick="mark('${s.id}','${t}')">${t}</button>`).join(' ')}</span></div>`).join('')}</div>`};
+function mark(sid,st){const d=F.tgl,i=DB.absensi.findIndex(a=>a.tgl==d&&a.sid==sid);if(i>=0&&DB.absensi[i].st==st)DB.absensi.splice(i,1);else if(i>=0)DB.absensi[i].st=st;else DB.absensi.push({id:uid(),tgl:d,sid,st});save();render()}
+function allH(){DB.siswa.forEach(s=>{if(!DB.absensi.some(a=>a.tgl==F.tgl&&a.sid==s.id))DB.absensi.push({id:uid(),tgl:F.tgl,sid:s.id,st:'Hadir'})});save();render();toast('Siswa yang belum diisi ditandai Hadir')}
+V.rekap=()=>{const b=F.b2||(F.b2=today().slice(0,7)),ms=[...new Set(DB.absensi.map(a=>a.tgl.slice(0,7)))].sort().reverse();
+const r=sorted().map(s=>{const c=cnt(a=>a.sid==s.id&&a.tgl.slice(0,7)==b);return {s,c}});
+return `<div class="np bar"><input type=month value="${b}" onchange="F.b2=this.value||today().slice(0,7);render()"><button onclick="expR()">⬇ Excel/CSV</button><button onclick="print()">🖨 Cetak/PDF</button></div>
+<div class=c><b>Rekap per siswa - ${mname(b)}</b></div><div class=tw><table><tr><th>Nama</th>${ST.map(s=>`<th>${s[0]}</th>`).join('')}<th>% Hadir</th><th style="min-width:120px">Grafik</th></tr>${r.map(({s,c})=>`<tr><td>${esc(s.nama)}</td>${ST.map(t=>`<td>${c[t]}</td>`).join('')}<td><b>${pc(c)}%</b></td><td><div class=tk><i style="width:${pc(c)}%;background:var(--ok)"></i></div></td></tr>`).join('')||'<tr><td colspan=7 class=mt>Belum ada siswa.</td></tr>'}</table></div>
+<div class=c style="margin-top:12px"><b>Rekap kelas per bulan</b></div><div class=tw><table><tr><th>Bulan</th>${ST.map(s=>`<th>${s}</th>`).join('')}<th>% Hadir</th></tr>${ms.map(m=>{const c=cnt(a=>a.tgl.slice(0,7)==m);return `<tr><td>${mname(m)}</td>${ST.map(t=>`<td>${c[t]}</td>`).join('')}<td><b>${pc(c)}%</b></td></tr>`}).join('')||'<tr><td colspan=6 class=mt>Belum ada data absensi.</td></tr>'}</table></div>`};
+function expR(){showTxt('rekap-absensi-'+F.b2+'.csv',csv([['Nama',...ST,'% Hadir'],...sorted().map(s=>{const c=cnt(a=>a.sid==s.id&&a.tgl.slice(0,7)==F.b2);return [s.nama,...ST.map(t=>c[t]),pc(c)]})]),'Format CSV dapat dibuka di Excel.')}
+const kop=()=>{const k=DB.kelas;return `<div class=kop><b style="font-size:17px">LAPORAN ADMINISTRASI KELAS</b><br>${esc(k.sekolah||'')} • Kelas ${esc(k.kelas||'-')} • TA ${esc(k.ta||'-')} ${esc(k.sem||'')}<br>Wali kelas: ${esc(k.wali||'-')}</div>`};
+function sum(s){const c=cnt(a=>a.sid==s.id),n=DB.nilai.filter(x=>x.sid==s.id).map(x=>x.nilai),p=DB.prestasi.filter(x=>x.sid==s.id).reduce((a,x)=>a+(x.jenis=='Prestasi'?x.poin:-x.poin),0);return {c,n:n.length?av(n):null,p}}
+V.laporan=()=>{if(!DB.siswa.length)return empty('Belum ada data untuk dilaporkan.');const id=F.lap||'';
+let h=`<div class="np bar"><select onchange="F.lap=this.value;render()"><option value="">Ringkasan seluruh kelas</option>${sopts(id)}</select><button onclick="print()">🖨 Cetak/PDF</button>${id?'':'<button onclick="expL()">⬇ Excel/CSV</button>'}</div><div class=c>${kop()}`;
+if(!id){const k=sum;h+=`<div class=tw><table><tr><th>No</th><th>Nama</th><th>NIS</th><th>H</th><th>S</th><th>I</th><th>A</th><th>% Hadir</th><th>Rata nilai</th><th>Poin</th></tr>${sorted().map((s,i)=>{const r=k(s);return `<tr><td>${i+1}</td><td>${esc(s.nama)}</td><td>${esc(s.nis)}</td>${ST.map(t=>`<td>${r.c[t]}</td>`).join('')}<td>${pc(r.c)}%</td><td>${r.n==null?'-':f1(r.n)}</td><td>${r.p}</td></tr>`}).join('')}</table></div><p>Jumlah siswa: <b>${DB.siswa.length}</b> (L: ${DB.siswa.filter(s=>s.jk=='Laki-laki').length}, P: ${DB.siswa.filter(s=>s.jk=='Perempuan').length}) • Inventaris: ${DB.inventaris.length} jenis • Saldo kas: <b>${rp(DB.kas.reduce((a,x)=>a+(x.jenis=='Pemasukan'?x.jumlah:-x.jumlah),0))}</b></p>`}
+else{const s=DB.siswa.find(x=>x.id==id),r=sum(s),o=DB.ortu.filter(x=>x.sid==id);
+const L=(m,fn)=>DB[m].filter(x=>x.sid==id).sort((a,b)=>(b.tgl||'').localeCompare(a.tgl||'')).map(fn).join('')||'<li class=mt>-</li>';
+h+=`<p><b>${esc(s.nama)}</b> • NIS ${esc(s.nis)} • ${esc(s.jk)} ${s.tl?'• Lahir '+fd(s.tl):''}<br>Orang tua/wali: ${o.map(x=>esc(x.nama)+' ('+x.hub+', '+esc(x.hp)+')').join('; ')||'-'}</p>
+<p><b>Kehadiran:</b> ${ST.map(t=>t+' '+r.c[t]).join(' • ')} • <b>${pc(r.c)}%</b> hadir</p><p><b>Rata-rata nilai:</b> ${r.n==null?'-':f1(r.n)+' ('+pred(r.n)+')'} • <b>Poin perilaku:</b> ${r.p}</p>
+<b>Nilai</b><ul>${L('nilai',x=>`<li>${fd(x.tgl)} ${esc(x.mapel)} (${x.jenis}): <b>${x.nilai}</b></li>`)}</ul><b>Prestasi/Pelanggaran</b><ul>${L('prestasi',x=>`<li>${fd(x.tgl)} ${x.jenis}: ${esc(x.uraian)} (${x.poin})</li>`)}</ul><b>Catatan perkembangan</b><ul>${L('catatan',x=>`<li>${fd(x.tgl)} [${x.kat}] ${esc(x.catatan)}</li>`)}</ul>`}
+const k=DB.kelas;return h+`<div style="display:flex;justify-content:space-between;margin-top:30px"><span>Kepala Sekolah<br><br><br>${esc(k.kepsek||'..........')}<br>${k.nipk?'NIP '+esc(k.nipk):''}</span><span>Wali Kelas<br><br><br>${esc(k.wali||'..........')}<br>${k.nip?'NIP '+esc(k.nip):''}</span></div></div>`};
+function expL(){showTxt('laporan-kelas.csv',csv([['Nama','NIS','Hadir','Sakit','Izin','Alpa','% Hadir','Rata nilai','Poin'],...sorted().map(s=>{const r=sum(s);return [s.nama,s.nis,...ST.map(t=>r.c[t]),pc(r.c),r.n==null?'':f1(r.n),r.p]})]),'Format CSV dapat dibuka di Excel.')}
+/* ===== cadangan ===== */
+function vData(){window._t=JSON.stringify(DB);modal(`<h3>💾 Cadangan Data</h3><p class=mt>${REMOTE?'Data tersimpan di database Supabase proyek Anda.':'Data hanya tersimpan di browser perangkat ini (bukan di cloud).'} Salin teks di bawah sebagai cadangan, atau tempel cadangan lama untuk memulihkan. Jaga kerahasiaan data siswa.</p><textarea id=tx style="min-height:140px">${esc(_t)}</textarea><div class=bar style="margin-top:10px"><button class=bp onclick="cp()">📋 Salin</button><button onclick="rs()">♻ Pulihkan</button><button class=bd onclick="ask('Hapus SEMUA data di perangkat ini?',()=>{DB={kelas:{}};KEYS.forEach(k=>DB[k]=[]);save();render()})">🗑 Hapus Semua</button></div>`)}
+function rs(){try{const d=JSON.parse($('#tx').value);if(typeof d!='object'||!d)throw 0;DB={kelas:d.kelas||{}};KEYS.forEach(k=>DB[k]=Array.isArray(d[k])?d[k]:[]);save();cl();render();toast('Data dipulihkan')}catch(e){toast('Format cadangan tidak valid')}}
+boot();
+</script></body></html>
