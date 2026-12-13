@@ -42,7 +42,7 @@ body.lo #sb,body.lo #mb{display:none}body.lo #mn{margin-left:0!important}
 const K='adm_kelas_v1',$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEYS=['siswa','absensi','nilai','jurnal','catatan','prestasi','ortu','jadwal','inventaris','kas','hubung'];
 /* ISI dari Supabase: Project Settings > API > Project URL dan anon/publishable key (BUKAN service_role) */
-const SB={URL:'',KEY:''};
+const SB={URL:'https://qfecgcoakqhimaahsiyn.supabase.co/rest/v1/',KEY:'sb_publishable_BD_boc_cbMvz9juHU8Q66Q_RQPSdnir'};
 const REMOTE=!!(SB.URL&&SB.KEY&&window.supabase),sb=REMOTE?supabase.createClient(SB.URL,SB.KEY):null;
 const COLS={siswa:['nis','nama','jk','tl','alamat'],absensi:['tgl','sid','st'],nilai:['tgl','sid','mapel','jenis','nilai','ket'],jurnal:['tgl','mapel','kegiatan','ket'],catatan:['tgl','sid','kat','catatan'],prestasi:['tgl','sid','jenis','uraian','poin'],ortu:['sid','nama','hub','hp','kerja','alamat'],jadwal:['hari','jam','mapel','guru'],inventaris:['nama','jumlah','kondisi','ket'],kas:['tgl','jenis','uraian','jumlah'],hubung:['tgl','sid','dari','pesan','tl']};
 const NUMC=['nilai','poin','jumlah'];
